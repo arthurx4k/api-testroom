@@ -10,9 +10,11 @@ import org.springframework.transaction.annotation.Transactional;
 import com.cefet.backend.dto.ProfessorRequestDTO;
 import com.cefet.backend.dto.ProfessorResponseDTO;
 import com.cefet.backend.entity.Professor;
+import com.cefet.backend.entity.StatusCompartilhamento;
 import com.cefet.backend.entity.Usuario;
 import com.cefet.backend.exception.BusinessException;
 import com.cefet.backend.exception.ResourceNotFoundException;
+import com.cefet.backend.repository.CompartilhamentoCategoriaRepository;
 import com.cefet.backend.repository.ProfessorRepository;
 import com.cefet.backend.repository.UsuarioRepository;
 
@@ -24,6 +26,9 @@ public class ProfessorService {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private CompartilhamentoCategoriaRepository compartilhamentoRepo;
 
     @Transactional
     public ProfessorResponseDTO criar(ProfessorRequestDTO dto) {
@@ -45,24 +50,21 @@ public class ProfessorService {
         return new ProfessorResponseDTO(professor);
     }
 
-    public ProfessorResponseDTO buscarPerfil(Long id) {
-        Professor professor = professorRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "Professor com ID " + id + " não encontrado"));
-        return new ProfessorResponseDTO(professor, true);
-    }
-
     public List<ProfessorResponseDTO> listarTodos() {
         return professorRepository.findAll().stream()
                 .map(ProfessorResponseDTO::new)
                 .collect(Collectors.toList());
     }
 
-    public ProfessorResponseDTO buscarPorId(Long id) {
+    public ProfessorResponseDTO buscarPorId(Long id, Long viewerId) {
         Professor professor = professorRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Professor com ID " + id + " não encontrado"));
-        return new ProfessorResponseDTO(professor);
+        boolean podeVerCodigo = viewerId != null
+                && (viewerId.equals(id)
+                    || compartilhamentoRepo.existsByOrigemIdAndDestinoIdAndStatusNot(
+                            id, viewerId, StatusCompartilhamento.RECUSADO));
+        return new ProfessorResponseDTO(professor, podeVerCodigo);
     }
 
     @Transactional
