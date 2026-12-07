@@ -39,7 +39,7 @@ public class ProfessorController {
     @GetMapping("/perfil")
     @Operation(summary = "Obter perfil do professor logado")
     public ResponseEntity<ProfessorResponseDTO> obterPerfil(@RequestParam Long professorId) {
-        return ResponseEntity.ok(professorService.buscarPorId(professorId));
+        return ResponseEntity.ok(professorService.buscarPerfil(professorId));
     }
 
     @GetMapping("/{id}")

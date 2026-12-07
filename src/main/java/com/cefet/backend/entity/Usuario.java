@@ -1,5 +1,7 @@
 package com.cefet.backend.entity;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -29,4 +31,16 @@ public class Usuario {
 
     @OneToOne(mappedBy = "usuario")
     private Professor professor;
+
+    @Column(name = "email_verificado")
+    private Boolean emailVerificado;
+
+    @Column(name = "codigo_verificacao", length = 255)
+    private String codigoVerificacao;
+
+    @Column(name = "codigo_verificacao_expiracao")
+    private LocalDateTime codigoVerificacaoExpiracao;
+
+    @Column(name = "tentativas_verificacao")
+    private Integer tentativasVerificacao;
 }

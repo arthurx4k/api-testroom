@@ -30,6 +30,10 @@ public class AutenticacaoService {
             throw new BusinessException("Login e/ou senha inválidos.");
         }
 
+        if (Boolean.FALSE.equals(usuario.getEmailVerificado())) {
+            throw new BusinessException("Confirme seu e-mail antes de entrar. Refaça o cadastro com este e-mail para receber um novo código.");
+        }
+
         Professor professor = professorRepository.findByUsuario(usuario)
                 .orElseThrow(() -> new BusinessException("Professor não encontrado para este usuário."));
 

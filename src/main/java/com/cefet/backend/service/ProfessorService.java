@@ -45,6 +45,13 @@ public class ProfessorService {
         return new ProfessorResponseDTO(professor);
     }
 
+    public ProfessorResponseDTO buscarPerfil(Long id) {
+        Professor professor = professorRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Professor com ID " + id + " não encontrado"));
+        return new ProfessorResponseDTO(professor, true);
+    }
+
     public List<ProfessorResponseDTO> listarTodos() {
         return professorRepository.findAll().stream()
                 .map(ProfessorResponseDTO::new)
