@@ -22,6 +22,9 @@ public class UsuarioService {
     @Autowired
     private ProfessorRepository professorRepository;
 
+    @Autowired
+    private CodigoCompartilhamentoService codigoService;
+
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
     @Transactional
@@ -40,6 +43,7 @@ public class UsuarioService {
         Professor professor = new Professor();
         professor.setUsuario(usuario);
         professor.setNome(usuario.getEmail());
+        professor.setCodigoCompartilhamento(codigoService.gerarUnico());
         professorRepository.save(professor);
 
         return new UsuarioResponseDTO(usuario);

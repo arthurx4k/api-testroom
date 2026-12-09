@@ -35,6 +35,9 @@ public class Professor {
     @Column(length = 255)
     private String descricao;
 
+    @Column(name = "codigo_compartilhamento", unique = true, length = 6)
+    private String codigoCompartilhamento;
+
     @ManyToMany(mappedBy = "compartilhadaCom")
     private Set<Categoria> categoriasCompartilhadas = new HashSet<>();
 
