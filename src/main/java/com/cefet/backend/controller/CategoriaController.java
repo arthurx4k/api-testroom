@@ -66,12 +66,11 @@ public class CategoriaController {
     }
 
     @PostMapping("/{id}/compartilhar")
-    @Operation(summary = "Convidar professor pelo código de compartilhamento")
     public ResponseEntity<Void> compartilhar(
             @PathVariable Long id,
             @RequestParam Long professorId,
-            @RequestParam String codigoProfessor) {
-        categoriaService.compartilharPorCodigo(id, professorId, codigoProfessor);
+            @RequestParam Long professorAlvoId) {
+        categoriaService.compartilhar(id, professorId, professorAlvoId);
         return ResponseEntity.ok().build();
     }
 

@@ -10,8 +10,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-import com.cefet.backend.util.CodigoCompartilhamento;
-
 @Entity
 @Table(name = "professor")
 @Getter
@@ -37,21 +35,11 @@ public class Professor {
     @Column(length = 255)
     private String descricao;
 
-    @Column(name = "codigo_compartilhamento", unique = true, length = 16)
-    private String codigoCompartilhamento;
-
     @ManyToMany(mappedBy = "compartilhadaCom")
     private Set<Categoria> categoriasCompartilhadas = new HashSet<>();
 
     @Column(name = "foto", columnDefinition = "TEXT")
     private String foto;
-
-    @PrePersist
-    private void gerarCodigoCompartilhamento() {
-        if (codigoCompartilhamento == null) {
-            codigoCompartilhamento = CodigoCompartilhamento.gerar();
-        }
-    }
 
     @Override
     public boolean equals(Object o) {

@@ -2,7 +2,6 @@ package com.cefet.backend.controller;
 
 import com.cefet.backend.dto.UsuarioRequestDTO;
 import com.cefet.backend.dto.UsuarioResponseDTO;
-import com.cefet.backend.dto.VerificarEmailRequestDTO;
 import com.cefet.backend.service.UsuarioService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -26,16 +25,9 @@ public class UsuarioController {
     private UsuarioService usuarioService;
 
     @PostMapping
-    @Operation(summary = "Criar um novo usuário (envia código de confirmação por e-mail)")
+    @Operation(summary = "Criar um novo usuário")
     public ResponseEntity<UsuarioResponseDTO> criar(@Valid @RequestBody UsuarioRequestDTO dto) {
         UsuarioResponseDTO response = usuarioService.criar(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    }
-
-    @PostMapping("/verificar-email")
-    @Operation(summary = "Confirmar o e-mail com o código recebido")
-    public ResponseEntity<Void> verificarEmail(@Valid @RequestBody VerificarEmailRequestDTO dto) {
-        usuarioService.verificarEmail(dto);
-        return ResponseEntity.ok().build();
     }
 }

@@ -17,14 +17,20 @@ import java.util.stream.Collectors;
 @Service
 public class QuestaoService {
 
-    @Autowired private QuestaoRepository questaoRepository;
-    @Autowired private QuestaoAtividadeRepository questaoAtividadeRepository;
-    @Autowired private ProfessorRepository professorRepository;
-    @Autowired private CategoriaRepository categoriaRepository;
-    @Autowired private AlternativaRepository alternativaRepository;
+    @Autowired
+    private QuestaoRepository questaoRepository;
+    @Autowired
+    private QuestaoAtividadeRepository questaoAtividadeRepository;
+    @Autowired
+    private ProfessorRepository professorRepository;
+    @Autowired
+    private CategoriaRepository categoriaRepository;
+    @Autowired
+    private AlternativaRepository alternativaRepository;
 
     private boolean temAcessoCategoria(Professor professor, Categoria cat) {
-        if (cat.getCriador().getId().equals(professor.getId())) return true;
+        if (cat.getCriador().getId().equals(professor.getId()))
+            return true;
         return cat.getCompartilhadaCom().stream()
                 .anyMatch(p -> p.getId().equals(professor.getId()));
     }
@@ -40,7 +46,8 @@ public class QuestaoService {
         List<Categoria> categorias = categoriaRepository.findAllById(dto.getCategoriaIds());
         for (Categoria cat : categorias) {
             if (!temAcessoCategoria(professor, cat)) {
-                throw new BusinessException("Categoria " + cat.getId() + " não pertence a você e não foi compartilhada.");
+                throw new BusinessException(
+                        "Categoria " + cat.getId() + " não pertence a você e não foi compartilhada.");
             }
         }
 
@@ -70,7 +77,8 @@ public class QuestaoService {
             long countTrue = dto.getAlternativas().stream()
                     .filter(QuestaoRequestDTO.AlternativaDTO::getVerdadeira).count();
             if (countTrue != 1) {
-                throw new BusinessException("Para questão de única escolha, deve haver exatamente uma alternativa verdadeira.");
+                throw new BusinessException(
+                        "Para questão de única escolha, deve haver exatamente uma alternativa verdadeira.");
             }
         }
         return new QuestaoResponseDTO(questao);
@@ -124,20 +132,21 @@ public class QuestaoService {
             throw new BusinessException("É necessário cadastrar pelo menos duas alternativas.");
         }
 
-        alternativaRepository.deleteByQuestao(questao);
+        questao.getAlternativas().clear();
         for (QuestaoRequestDTO.AlternativaDTO altDto : dto.getAlternativas()) {
             Alternativa alt = new Alternativa();
             alt.setQuestao(questao);
             alt.setTexto(altDto.getTexto());
             alt.setVerdadeira(altDto.getVerdadeira());
-            alternativaRepository.save(alt);
+            questao.getAlternativas().add(alt);
         }
 
         if (dto.getTipoQuestao() == TipoQuestao.UNICA_ESCOLHA) {
             long countTrue = dto.getAlternativas().stream()
                     .filter(QuestaoRequestDTO.AlternativaDTO::getVerdadeira).count();
             if (countTrue != 1) {
-                throw new BusinessException("Para questão de única escolha, deve haver exatamente uma alternativa verdadeira.");
+                throw new BusinessException(
+                        "Para questão de única escolha, deve haver exatamente uma alternativa verdadeira.");
             }
         }
 
@@ -176,10 +185,10 @@ public class QuestaoService {
 
         return questaoRepository.findDistinctByCategoriasIdIn(categoriaIds).stream()
                 .filter(q -> {
-                    if (q.getProfessor().getId().equals(professor.getId())) return true;
-                    return q.getCategorias().stream().anyMatch(c ->
-                            c.getCompartilhadaCom().stream()
-                                    .anyMatch(p -> p.getId().equals(professor.getId())));
+                    if (q.getProfessor().getId().equals(professor.getId()))
+                        return true;
+                    return q.getCategorias().stream().anyMatch(c -> c.getCompartilhadaCom().stream()
+                            .anyMatch(p -> p.getId().equals(professor.getId())));
                 })
                 .map(QuestaoResponseDTO::new)
                 .collect(Collectors.toList());

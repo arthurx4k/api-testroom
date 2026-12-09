@@ -17,7 +17,4 @@ public interface CompartilhamentoCategoriaRepository
     List<CompartilhamentoCategoria> findByCategoria(Categoria categoria);
 
     void deleteByCategoria(Categoria categoria);
-
-    boolean existsByOrigemIdAndDestinoIdAndStatusNot(
-            Long origemId, Long destinoId, StatusCompartilhamento status);
 }

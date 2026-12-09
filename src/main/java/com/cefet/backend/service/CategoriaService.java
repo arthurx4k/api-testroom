@@ -13,7 +13,6 @@ import com.cefet.backend.exception.ResourceNotFoundException;
 import com.cefet.backend.repository.CategoriaRepository;
 import com.cefet.backend.repository.CompartilhamentoCategoriaRepository;
 import com.cefet.backend.repository.ProfessorRepository;
-import com.cefet.backend.util.CodigoCompartilhamento;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -133,17 +132,6 @@ public class CategoriaService {
         c.setDataCompartilhamento(LocalDateTime.now());
         c.setStatus(StatusCompartilhamento.PENDENTE);
         compartilhamentoRepo.save(c);
-    }
-
-    @Transactional
-    public void compartilharPorCodigo(Long categoriaId, Long origemId, String codigoDestino) {
-        String codigo = CodigoCompartilhamento.normalizar(codigoDestino);
-        if (codigo == null || codigo.length() != 10) {
-            throw new BusinessException("Código do professor inválido.");
-        }
-        Professor destino = professorRepository.findByCodigoCompartilhamento(codigo)
-                .orElseThrow(() -> new ResourceNotFoundException("Nenhum professor encontrado com este código."));
-        compartilhar(categoriaId, origemId, destino.getId());
     }
 
     @Transactional

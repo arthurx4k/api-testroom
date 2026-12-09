@@ -39,15 +39,13 @@ public class ProfessorController {
     @GetMapping("/perfil")
     @Operation(summary = "Obter perfil do professor logado")
     public ResponseEntity<ProfessorResponseDTO> obterPerfil(@RequestParam Long professorId) {
-        return ResponseEntity.ok(professorService.buscarPorId(professorId, professorId));
+        return ResponseEntity.ok(professorService.buscarPorId(professorId));
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Buscar professor por ID")
-    public ResponseEntity<ProfessorResponseDTO> buscarPorId(
-            @PathVariable Long id,
-            @RequestParam(required = false) Long professorId) {
-        return ResponseEntity.ok(professorService.buscarPorId(id, professorId));
+    public ResponseEntity<ProfessorResponseDTO> buscarPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(professorService.buscarPorId(id));
     }
 
     @PutMapping("/{id}")
